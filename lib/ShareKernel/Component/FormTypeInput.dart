@@ -1,0 +1,1 @@
+enum FormTypeInput { Create, Update }

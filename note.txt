@@ -1,0 +1,63 @@
+class MinMaxBadge extends StatelessWidget {
+  final int? min;
+  final int? max;
+
+  const MinMaxBadge({super.key, this.min, this.max});
+
+  @override
+  Widget build(BuildContext context) {
+    if (min != null && max != null) {
+      // Half pill (dua sisi)
+      return Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: const BoxDecoration(
+              color: Colors.orange,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(12),
+                bottomLeft: Radius.circular(12),
+              ),
+            ),
+            child: Text(
+              "Min: $min",
+              style: const TextStyle(color: Colors.black, fontSize: 10),
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+            decoration: const BoxDecoration(
+              color: Colors.red,
+              borderRadius: BorderRadius.only(
+                topRight: Radius.circular(12),
+                bottomRight: Radius.circular(12),
+              ),
+            ),
+            child: Text(
+              "Max: $max",
+              style: const TextStyle(color: Colors.white, fontSize: 10),
+            ),
+          ),
+        ],
+      );
+    }
+
+    if (min != null) {
+      // Full pill
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        decoration: BoxDecoration(
+          color: Colors.blue,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Text(
+          "Min: $min",
+          style: const TextStyle(color: Colors.white, fontSize: 10),
+        ),
+      );
+    }
+
+    return const SizedBox.shrink();
+  }
+}
+
